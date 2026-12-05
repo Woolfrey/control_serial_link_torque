@@ -26,7 +26,6 @@ find_package(std_msgs REQUIRED)
 #                                           EXECUTABLES                                            #
 ####################################################################################################
 
-# Joint command relay
 add_executable(joint_command_relay src/joint_command_relay.cpp)
 
 ament_target_dependencies(joint_command_relay "ament_cmake"
@@ -37,6 +36,7 @@ ament_target_dependencies(joint_command_relay "ament_cmake"
 ####################################################################################################
 #                                          INSTALLATION                                            #
 ####################################################################################################
+
 # Install executables
 install(TARGETS joint_command_relay
         DESTINATION lib/${PROJECT_NAME}
@@ -45,8 +45,8 @@ install(TARGETS joint_command_relay
 # Install folders so ROS2 can find relevant files
 install(DIRECTORY config
                   launch
+                  model
                   rviz
-                  urdf
         DESTINATION share/${PROJECT_NAME}
 )
 
