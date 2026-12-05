@@ -2,27 +2,29 @@
     ros__parameters:
 
         # These are for the RobotLibrary::Control class(es):
-        cartesian_velocity_gain: [ 50.0,   0.0,   0.0,   0.0,   0.0,   0.0,
-                                    0.0,  50.0,   0.0,   0.0,   0.0,   0.0,
-                                    0.0,   0.0,  50.0,   0.0,   0.0,   0.0,
-                                    0.0,   0.0,   0.0,  10.0,   0.0,   0.0,
-                                    0.0,   0.0,   0.0,   0.0,  10.0,   0.0,
-                                    0.0,   0.0,   0.0,   0.0,   0.0,  10.0]
+        cartesian_velocity_gain: [ 80.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                                    0.0,  80.0,   0.0,   0.0,   0.0,   0.0,
+                                    0.0,   0.0,  80.0,   0.0,   0.0,   0.0,
+                                    0.0,   0.0,   0.0,  50.0,   0.0,   0.0,
+                                    0.0,   0.0,   0.0,   0.0,  50.0,   0.0,
+                                    0.0,   0.0,   0.0,   0.0,   0.0,  50.0]
 
-        cartesian_pose_gain: [100.0,   0.0,   0.0,   0.0,   0.0,    0.0,
-                                0.0, 100.0,   0.0,   0.0,   0.0,    0.0,
-                                0.0,   0.0, 100.0,   0.0,   0.0,    0.0,
-                                0.0,   0.0,   0.0,  50.0,   0.0,    0.0,
-                                0.0,   0.0,   0.0,   0.0,  50.0,    0.0,
-                                0.0,   0.0,   0.0,   0.0,   0.0,   50.0]
+        cartesian_pose_gain: [150.0,   0.0,   0.0,   0.0,   0.0,    0.0,
+                                0.0, 150.0,   0.0,   0.0,   0.0,    0.0,
+                                0.0,   0.0, 150.0,   0.0,   0.0,    0.0,
+                                0.0,   0.0,   0.0,  80.0,   0.0,    0.0,
+                                0.0,   0.0,   0.0,   0.0,  80.0,    0.0,
+                                0.0,   0.0,   0.0,   0.0,   0.0,   80.0]
         frequency: 500.0
-        joint_position_gains: [100.0, 100.0, 80.0, 80.0, 50.0, 50.0, 50.0]
-        joint_velocity_gains: [ 50.0,  50.0, 20.0, 20.0, 10.0, 10.0, 10.0]
+        joint_position_gains: [50.0, 50.0, 50.0, 50.0, 30.0, 30.0, 30.0]
+        joint_velocity_gains: [20.0, 20.0, 20.0, 20.0, 10.0, 10.0, 10.0]
         manipulability_threshold: 0.001
         max_joint_acceleration: 20.0
 
         # This is for the underlying QPSolver class:
+        barrier_reduction_rate: 0.001
         initial_barrier_scalar: 500.0
-        barrier_reduction_rate: 0.01
-        step_size_tolerance: 0.05
-        max_steps: 10
+        maximum_iterations: 5
+        method: "active set" # "interior point", or "active set"
+        minimum_step_size: 0.001
+        solver_time_fraction: 0.8
