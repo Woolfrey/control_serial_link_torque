@@ -4,7 +4,7 @@ authors:
 - family-names: "Woolfrey"
   given-names: "Jon"
   orcid: "https://orcid.org/0000-0001-5926-5669"
-title: "Serial Link Impedance Control"
-version: 2.0.0
-date-released: 2025-08-15
-url: "https://github.com/Woolfrey/control_serial_link_impedance"
+title: "Serial Link Torque Control"
+version: 1.0.0
+date-released: 2026-12-06
+url: "https://github.com/Woolfrey/control_serial_link_torque"
