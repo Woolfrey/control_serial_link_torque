@@ -13,15 +13,15 @@ where:
 - $\mathbf{n}(\mathbf{q},\dot{\mathbf{q}})\in\mathbb{R}^\mathrm{n}$ is a vector of Coriolis, centripetal, gravitational, and damping torques.
 
 <p align="center">
-    <img src="../doc/iiwa.gif"   height="270" width="auto" loading="lazy"/>
-    <img src="../doc/panda.gif"  height="270" width="auto" loading="lazy"/>
-    <img src="../doc/sawyer.gif" height="270" width="auto" loading="lazy"/>
+    <img src="doc/iiwa.gif"   height="270" width="auto" loading="lazy"/>
+    <img src="doc/panda.gif"  height="270" width="auto" loading="lazy"/>
+    <img src="doc/sawyer.gif" height="270" width="auto" loading="lazy"/>
 </p>
 
 [RobotLibrary](https://github.com/woolfrey/software_robot_library) provides the fundamental modeling and control algorithms, and my custom [ROS2 action servers](https://github.com/woolfrey/server_serial_link) provide an interface & coordination layer which sends joint torque commands to the robot.
 
 ```mermaid
-flowchart TD
+flowchart BT
 
 %% Definitions
 
@@ -57,7 +57,7 @@ Typing the name of the action in to the console will send that particular object
 Upon completion it prints a statistical summary of the performance results.
 
 <p align="center"/>
-    <img src="doc/trajectory_tracking.gif" width="800" height="auto" loading="lazy" />
+    <img src="doc/track_trajectory.gif" width="600" height="auto" loading="lazy" />
 </p>
 
 #### Joint Trajectory Tracking
@@ -75,7 +75,7 @@ This demo uses the `FollowTransform` action defined in the [interface repository
 This demo also utilizes the `TrackJointTrajectory` action to move the robot between its `home` and `ready` configurations as defined in `config/<robot_model>/joint_configurations.yaml`.
 
 <p align="center"/>
-    <img src="../doc/trajectory_tracking.gif" width="800" height="auto" loading="lazy" />
+    <img src="doc/follow_transform.gif" width="600" height="auto" loading="lazy" />
 </p>
 
 ## Installation
