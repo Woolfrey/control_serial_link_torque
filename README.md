@@ -21,20 +21,20 @@ where:
 [RobotLibrary](https://github.com/woolfrey/software_robot_library) provides the fundamental modeling and control algorithms, and my custom [ROS2 action servers](https://github.com/woolfrey/server_serial_link) provide an interface & coordination layer which sends joint torque commands to the robot.
 
 ```mermaid
-    flowchart TD
-    
-    %% Definitions
-    
-    library[Robot Library]
-    server[Action Server]
-    client[Action Client]
-    robot[Robot]
-    
-    %% Relationships
-    
-    library --->|algorithms| server
-    client ---> |coordinates| server
-    server ---> |joint torque| robot
+flowchart TD
+
+%% Definitions
+
+library[Robot Library]
+server[Action Server]
+client[Action Client]
+robot[Robot]
+
+%% Relationships
+
+library --->|algorithms| server
+client ---> |coordinates| server
+server ---> |joint torque| robot
 ```
 
 It primarily serves as an example of how the [serial link action server](https://github.com/woolfrey/server_serial_link) and [serial link action client](https://github.com/woolfrey/client_serial_link) repositories I developed can be coordinates to enable a robot to perform real-time control tasks.
@@ -57,7 +57,7 @@ Typing the name of the action in to the console will send that particular object
 Upon completion it prints a statistical summary of the performance results.
 
 <p align="center"/>
-    <img src="../doc/trajectory_tracking.gif" width="800" height="auto" loading="lazy" />
+    <img src="doc/trajectory_tracking.gif" width="800" height="auto" loading="lazy" />
 </p>
 
 #### Joint Trajectory Tracking
@@ -103,9 +103,9 @@ https://github.com/Woolfrey/software_robot_library.git
 1.2 Build and install:
 
 ```
-    cmake -B build -DROBOT_LIBRARY_BUILD=SerialLink
-    cmake --build build -j$(nproc)
-    sudo cmake --install build
+cmake -B build -DROBOT_LIBRARY_BUILD=SerialLink
+cmake --build build -j$(nproc)
+sudo cmake --install build
 ```
 
 ### 2. Clone and build ROS2 repositories
@@ -113,29 +113,29 @@ https://github.com/Woolfrey/software_robot_library.git
 2.1 Navigate back to root:
 
 ```
-    cd ~/workspace
-    mkdir ros2 && cd ros2
+cd ~/workspace
+mkdir ros2 && cd ros2
 ```
 
 2.2 Clone:
 
 ```
-    git clone https://github.com/Woolfrey/client_serial_link.git
-    git clone https://github.com/Woolfrey/interface_serial_link.git
-    git clone https://github.com/Woolfrey/server_serial_link.git
-    git clone https://github.com/Woolfrey/mujoco_ros2.git # OPTIONAL
+git clone https://github.com/Woolfrey/client_serial_link.git
+git clone https://github.com/Woolfrey/interface_serial_link.git
+git clone https://github.com/Woolfrey/server_serial_link.git
+git clone https://github.com/Woolfrey/mujoco_ros2.git # OPTIONAL
 ```
 
 2.3 Build:
 
 ```
-    colcon build
+colcon build
 ```
 
 2.4 Check:
 
 ```
-    ros2 pkg list
+ros2 pkg list
 ```
 
 You should see:
@@ -174,7 +174,7 @@ control_serial_link_torque/
 ### MuJoCo package
 
 ```
-    ros2 launch serial_link_torque_control mujoco.py model:=<robot>
+ros2 launch serial_link_torque_control mujoco.py model:=<robot>
 ```
 
 Replace `<robot>` with:
@@ -186,7 +186,7 @@ Replace `<robot>` with:
 ### Trajectory tracking
 
 ```
-    ./launch_trajectory_tracking.sh <robot>
+./launch_trajectory_tracking.sh <robot>
 ```
 
 If you type `options` in the command window you should see the list of actions loaded from the YAML files in `config/<robot>/`.
@@ -199,7 +199,7 @@ In general start from the `ready` position, then try `up`, `down`, `left`, `righ
 ### Follow transform
 
 ```
-    ./launch_follow_transform.sh <robot>
+./launch_follow_transform.sh <robot>
 ```
 
 It loads joint trajectories, which you can see with `options`.
@@ -251,34 +251,34 @@ These are specific to the quadratic programming (QP) solver that is used to opti
 This diagram contains more detailed information about the different modules and what information is being passed between them to make this demonstration work.
 
 ```mermaid
-    flowchart BT
-    
-    %% Definitions
+flowchart BT
 
-    subgraph RobotLibrary
-        model[Model]
-        controller[Controller]
-        trajectory[Trajectory <br> Generator]
-    end
-    
-    subgraph ROS2
-        server[Action <br> Server]
-        client[Action <br> Client]
-        updater[Model <br> Updater]
-    end
-    
-    robot[Robot]
+%% Definitions
 
-    %% Relationships
+subgraph RobotLibrary
+    model[Model]
+    controller[Controller]
+    trajectory[Trajectory <br> Generator]
+end
 
-    client ---> |goal| server  
-    controller ---> |control <br> algorithms| server
-    trajectory ---> |reference <br> state| server
-    server ---> |result| client
-    server ---> |joint <br> torque| robot
-    robot ---> |joint <br> state| updater
-    updater ---> |updates| model
-    model ---> |dynamics| controller
+subgraph ROS2
+    server[Action <br> Server]
+    client[Action <br> Client]
+    updater[Model <br> Updater]
+end
+
+robot[Robot]
+
+%% Relationships
+
+client ---> |goal| server  
+controller ---> |control <br> algorithms| server
+trajectory ---> |reference <br> state| server
+server ---> |result| client
+server ---> |joint <br> torque| robot
+robot ---> |joint <br> state| updater
+updater ---> |updates| model
+model ---> |dynamics| controller
 ```
 
 ## License
