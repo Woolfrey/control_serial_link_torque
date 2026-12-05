@@ -15,8 +15,9 @@ def launch_setup(context, *args, **kwargs):
     model = LaunchConfiguration('model').perform(context)
 
     scene_map = {
-        'iiwa14': os.path.join(package_share_dir, 'urdf/iiwa14/scene.xml'),
-        'sawyer': os.path.join(package_share_dir, 'rethink_robotics_sawyer/scene.xml')
+        'iiwa14': os.path.join(package_share_dir, 'model/iiwa14/scene.xml'),
+        'sawyer': os.path.join(package_share_dir, 'model/sawyer/scene.xml'),
+        'panda' : os.path.join(package_share_dir, 'model/panda/scene.xml')
     }
     
     scene = scene_map[model]
@@ -46,7 +47,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'model',
             default_value = 'iiwa14',
-            description = 'Subfolder name in mujoco_menagerie containing scene.xml'
+            description = 'Name of robot in the model folder containing scene.xml file'
         ),
         OpaqueFunction(function=launch_setup)
     ])
