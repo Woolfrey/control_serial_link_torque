@@ -10,8 +10,11 @@ def launch_setup(context, *args, **kwargs):
 
     model = LaunchConfiguration('model').perform(context)                                           # Launch argument
 
+    # Name of the static link in the URDF to be controlled
     endpoint_map = {
         'iiwa14' : 'link_ee_kuka',
+        'sawyer' : 'right_hand',
+        'panda'  : 'attachment'
     }
 
     if model not in endpoint_map:
@@ -19,13 +22,12 @@ def launch_setup(context, *args, **kwargs):
 
     endpoint_name = endpoint_map[model]                                                             # Get the name of the endpoint from the map
 
-    package_dir = get_package_share_directory('serial_link_torque_control')
-    
+    # Define relative paths as variables
+    package_dir    = get_package_share_directory('serial_link_torque_control')
     this_directory = os.path.dirname(__file__)
-    
-    urdf_path = os.path.join(package_dir, 'urdf', f'{model}', f'{model}.urdf')
+    urdf_path      = os.path.join(package_dir, 'model', f'{model}', f'{model}.urdf')
 
-    # Nodes
+    # The main node for controlling the robot
     server = Node(
         package    = 'serial_link_action_server',
         executable = 'trajectory_tracking_server',
@@ -39,8 +41,9 @@ def launch_setup(context, *args, **kwargs):
                       'TORQUE']
     )
 
+    # Converts and relays joint commands from the action server to the mujoco ROS2 node
     relay = Node(
-        package    = 'serial_link_velocity_control',
+        package    = 'serial_link_torque_control',
         executable = 'joint_command_relay',
         name       = 'joint_command_relay',
         output     = 'screen',
@@ -49,6 +52,7 @@ def launch_setup(context, *args, **kwargs):
                      'joint_commands']
     )
 
+    # Enables visualization of the robot in RViz
     robot_state = Node(
         package    = 'robot_state_publisher',
         executable = 'robot_state_publisher',
@@ -57,6 +61,7 @@ def launch_setup(context, *args, **kwargs):
         parameters = [{'robot_description': open(urdf_path).read()}]
     )
 
+    # Launches RViz, and loads the relevant configuration file
     rviz = Node(
         package    = 'rviz2',
         executable = 'rviz2',
