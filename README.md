@@ -10,9 +10,9 @@ This repository demonstrates the `SerialLinkDynamic` control class in [RobotLibr
 Three common torque-controlled robots are simulated in [MuJoCo](https://mujoco.org/) using my [ROS 2 MuJoCo bridge](https://github.com/woolfrey/mujoco_ros2). The repository can also be adapted to control a real robot, provided an accurate dynamic model is available in its URDF and the appropriate hardware interface is implemented.
 
 <p align="center">
-    <img src="doc/iiwa.gif"   height="270" width="auto" loading="lazy"/>
-    <img src="doc/panda.gif"  height="270" width="auto" loading="lazy"/>
-    <img src="doc/sawyer.gif" height="270" width="auto" loading="lazy"/>
+    <img src="doc/iiwa.gif"   height="200" width="auto" loading="lazy"/>
+    <img src="doc/panda.gif"  height="200" width="auto" loading="lazy"/>
+    <img src="doc/sawyer.gif" height="200" width="auto" loading="lazy"/>
 </p>
 
 The diagram below illustrates the basic components:
