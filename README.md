@@ -206,6 +206,9 @@ Replace `<robot>` with one of the following:
 
 The MuJoCo ROS 2 package has a node that publishes the joint state topic (`sensor_msgs/msg/JointState`) that is needed to compute the feedback control. Without it, the action server will not run.
 
+> [!IMPORTANT]
+> The MuJoCo ROS2 package requires you to install the MuJoCo physics simulation. Check the [repository](https://github.com/Woolfrey/mujoco_ros2) for instructions.
+
 ### Trajectory Tracking
 
 Run the following bash script to launch the trajectory tracking demo:
